@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b05ds6fp3ssln"
+path="res://.godot/imported/SM_Buildings_FloorCurved_1x1_01.obj-79f01583fa2d7cb1ec7a362fae1c52bd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Buildings_FloorCurved_1x1_01.obj-79f01583fa2d7cb1ec7a362fae1c52bd.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Buildings_FloorCurved_1x1_01.obj"
+dest_files=["res://.godot/imported/SM_Buildings_FloorCurved_1x1_01.obj-79f01583fa2d7cb1ec7a362fae1c52bd.mesh", "res://.godot/imported/SM_Buildings_FloorCurved_1x1_01.obj-79f01583fa2d7cb1ec7a362fae1c52bd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

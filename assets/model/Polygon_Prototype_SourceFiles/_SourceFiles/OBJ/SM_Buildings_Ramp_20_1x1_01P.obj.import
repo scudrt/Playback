@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cui8rnnofnnep"
+path="res://.godot/imported/SM_Buildings_Ramp_20_1x1_01P.obj-8198c96aab6fce7ccd7e3d26d09cb038.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Buildings_Ramp_20_1x1_01P.obj-8198c96aab6fce7ccd7e3d26d09cb038.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Buildings_Ramp_20_1x1_01P.obj"
+dest_files=["res://.godot/imported/SM_Buildings_Ramp_20_1x1_01P.obj-8198c96aab6fce7ccd7e3d26d09cb038.mesh", "res://.godot/imported/SM_Buildings_Ramp_20_1x1_01P.obj-8198c96aab6fce7ccd7e3d26d09cb038.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

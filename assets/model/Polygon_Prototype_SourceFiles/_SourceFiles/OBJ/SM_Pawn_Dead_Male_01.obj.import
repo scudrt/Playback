@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bqcfoc38l0fa5"
+path="res://.godot/imported/SM_Pawn_Dead_Male_01.obj-b496150e6dcf747ef2bc9ff92322d649.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Pawn_Dead_Male_01.obj-b496150e6dcf747ef2bc9ff92322d649.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Pawn_Dead_Male_01.obj"
+dest_files=["res://.godot/imported/SM_Pawn_Dead_Male_01.obj-b496150e6dcf747ef2bc9ff92322d649.mesh", "res://.godot/imported/SM_Pawn_Dead_Male_01.obj-b496150e6dcf747ef2bc9ff92322d649.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

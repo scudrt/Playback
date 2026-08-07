@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ddiick7r3qvd3"
+path="res://.godot/imported/SM_Primitive_Torus_02.obj-eb1d8a6406d9116f1ab6746af24d3c1d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Primitive_Torus_02.obj-eb1d8a6406d9116f1ab6746af24d3c1d.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Primitive_Torus_02.obj"
+dest_files=["res://.godot/imported/SM_Primitive_Torus_02.obj-eb1d8a6406d9116f1ab6746af24d3c1d.mesh", "res://.godot/imported/SM_Primitive_Torus_02.obj-eb1d8a6406d9116f1ab6746af24d3c1d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

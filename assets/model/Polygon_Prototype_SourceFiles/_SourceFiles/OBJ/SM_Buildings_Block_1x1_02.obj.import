@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dvvxxemv37r8b"
+path="res://.godot/imported/SM_Buildings_Block_1x1_02.obj-73a841edb819a7fe9a449bae0f038319.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Buildings_Block_1x1_02.obj-73a841edb819a7fe9a449bae0f038319.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Buildings_Block_1x1_02.obj"
+dest_files=["res://.godot/imported/SM_Buildings_Block_1x1_02.obj-73a841edb819a7fe9a449bae0f038319.mesh", "res://.godot/imported/SM_Buildings_Block_1x1_02.obj-73a841edb819a7fe9a449bae0f038319.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

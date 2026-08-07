@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://dfs8sbyijic1a"]
+
+[ext_resource type="PackedScene" uid="uid://dgj6ajhcoe210" path="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/FBX/SM_Buildings_Floor_5x5_01P.fbx" id="1_j81pd"]
+[ext_resource type="PackedScene" uid="uid://c3dfw8re83xxd" path="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/FBX/SM_Buildings_WallDoor_5x3_01P.fbx" id="2_t2rsi"]
+[ext_resource type="PackedScene" uid="uid://dqhr3vmpuj64e" path="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/FBX/SM_Buildings_Wall_5x3_01P.fbx" id="3_x4y0b"]
+[ext_resource type="Script" uid="uid://df33ah1jywd5c" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_188kq"]
+[ext_resource type="Script" uid="uid://counwb56suijc" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_x1jke"]
+[ext_resource type="Script" uid="uid://bstdmlfapulb1" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_6kmyj"]
+[ext_resource type="Script" uid="uid://ukkot137c2q" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="7_x1jke"]
+[ext_resource type="Script" uid="uid://ctro1p2k2lprh" path="res://scripts/player.gd" id="8_player"]
+[ext_resource type="PackedScene" uid="uid://delu2qjrw6teu" path="res://addons/Mirror3D/Mirror3D.tscn" id="8_qnkvc"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_hvxxy"]
+
+[sub_resource type="Resource" id="Resource_qnkvc"]
+script = ExtResource("6_6kmyj")
+
+[sub_resource type="Resource" id="Resource_ts7x6"]
+script = ExtResource("7_x1jke")
+cull_mask = 5
+metadata/_custom_type_script = "uid://ukkot137c2q"
+
+[sub_resource type="BoxMesh" id="BoxMesh_hvxxy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
+
+[node name="TestRoom" type="Node3D" unique_id=687925295]
+
+[node name="Room" type="Node3D" parent="." unique_id=402141286]
+
+[node name="Floor" type="Node3D" parent="Room" unique_id=824368936]
+
+[node name="SM_Buildings_Floor_5x5_01P" parent="Room/Floor" unique_id=395167137 instance=ExtResource("1_j81pd")]
+
+[node name="SM_Buildings_Floor_5x5_01P2" parent="Room/Floor" unique_id=1428104676 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="SM_Buildings_Floor_5x5_01P5" parent="Room/Floor" unique_id=209965292 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="SM_Buildings_Floor_5x5_01P3" parent="Room/Floor" unique_id=1024629505 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+
+[node name="SM_Buildings_Floor_5x5_01P6" parent="Room/Floor" unique_id=846941028 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="SM_Buildings_Floor_5x5_01P4" parent="Room/Floor" unique_id=108710518 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="SM_Buildings_Floor_5x5_01P7" parent="Room/Floor" unique_id=604537928 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
+
+[node name="SM_Buildings_Floor_5x5_01P8" parent="Room/Floor" unique_id=1049743896 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
+
+[node name="SM_Buildings_Floor_5x5_01P9" parent="Room/Floor" unique_id=1895175317 instance=ExtResource("1_j81pd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Wall" type="Node3D" parent="Room" unique_id=301027231]
+
+[node name="SM_Buildings_WallDoor_5x3_01P" parent="Room/Wall" unique_id=452217525 instance=ExtResource("2_t2rsi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="SM_Buildings_Wall_5x3_01P10" parent="Room/Wall" unique_id=1788605553 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+
+[node name="SM_Buildings_Wall_5x3_01P11" parent="Room/Wall" unique_id=833017522 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="SM_Buildings_Wall_5x3_01P" parent="Room/Wall" unique_id=1979281387 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="SM_Buildings_Wall_5x3_01P6" parent="Room/Wall" unique_id=588010075 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
+
+[node name="SM_Buildings_Wall_5x3_01P7" parent="Room/Wall" unique_id=551882113 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
+
+[node name="SM_Buildings_Wall_5x3_01P2" parent="Room/Wall" unique_id=1219577960 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, -5)
+
+[node name="SM_Buildings_Wall_5x3_01P8" parent="Room/Wall" unique_id=2128785123 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, -10)
+
+[node name="SM_Buildings_Wall_5x3_01P3" parent="Room/Wall" unique_id=1447442231 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, 0)
+
+[node name="SM_Buildings_Wall_5x3_01P4" parent="Room/Wall" unique_id=155647657 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, 0)
+
+[node name="SM_Buildings_Wall_5x3_01P5" parent="Room/Wall" unique_id=444054685 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -5)
+
+[node name="SM_Buildings_Wall_5x3_01P9" parent="Room/Wall" unique_id=1103333330 instance=ExtResource("3_x4y0b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 0, -10)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room" unique_id=337597737]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D" unique_id=1090017732]
+shape = SubResource("WorldBoundaryShape3D_hvxxy")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=535216]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1511923217]
+physics_interpolation_mode = 1
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.0960214, 1.76, -9.4898615)
+top_level = true
+cull_mask = 5
+
+[node name="PhantomCameraHost" type="Node" parent="Node3D/Camera3D" unique_id=1955960383]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("4_188kq")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Node3D" unique_id=816198482 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.0960214, 1.76, -9.4898615)
+script = ExtResource("5_x1jke")
+follow_mode = 6
+follow_target = NodePath("../../Player/MeshInstance3D")
+tween_resource = SubResource("Resource_qnkvc")
+camera_3d_resource = SubResource("Resource_ts7x6")
+follow_offset = Vector3(0, 1.26, 0)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://counwb56suijc"
+
+[node name="Mirror3D" parent="Node3D" unique_id=916837440 instance=ExtResource("8_qnkvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.492, -2.5)
+size = Vector2(15, 5)
+pixels_per_unit = 500
+use_linear_filter = false
+restore_duration = 1.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1879629557 node_paths=PackedStringArray("mirror")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.0960214, 0, -8.4898615)
+script = ExtResource("8_player")
+phantom_camera_path = NodePath("../Node3D/PhantomCamera3D")
+mirror = NodePath("../Node3D/Mirror3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1476388607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+layers = 2
+mesh = SubResource("BoxMesh_hvxxy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1965459029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2001518295]
+transform = Transform3D(1, 0, 0, 0, 0.5707136, 0.82114923, 0, -0.82114923, 0.5707136, 0, 5.655717, 0)

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bs43ue2vinvcn"
+path="res://.godot/imported/SM_Buildings_RoofAngledCornerMiddle_1x1_01P.obj-c4733c83e9f0db8dda915c5bda09f6de.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Buildings_RoofAngledCornerMiddle_1x1_01P.obj-c4733c83e9f0db8dda915c5bda09f6de.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Buildings_RoofAngledCornerMiddle_1x1_01P.obj"
+dest_files=["res://.godot/imported/SM_Buildings_RoofAngledCornerMiddle_1x1_01P.obj-c4733c83e9f0db8dda915c5bda09f6de.mesh", "res://.godot/imported/SM_Buildings_RoofAngledCornerMiddle_1x1_01P.obj-c4733c83e9f0db8dda915c5bda09f6de.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

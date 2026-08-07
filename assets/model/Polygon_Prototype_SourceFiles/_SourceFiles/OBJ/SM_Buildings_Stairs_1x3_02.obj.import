@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bnno6nq2lss0n"
+path="res://.godot/imported/SM_Buildings_Stairs_1x3_02.obj-72a641ed77e08f6003561cd4ae8dec4f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Buildings_Stairs_1x3_02.obj-72a641ed77e08f6003561cd4ae8dec4f.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Buildings_Stairs_1x3_02.obj"
+dest_files=["res://.godot/imported/SM_Buildings_Stairs_1x3_02.obj-72a641ed77e08f6003561cd4ae8dec4f.mesh", "res://.godot/imported/SM_Buildings_Stairs_1x3_02.obj-72a641ed77e08f6003561cd4ae8dec4f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

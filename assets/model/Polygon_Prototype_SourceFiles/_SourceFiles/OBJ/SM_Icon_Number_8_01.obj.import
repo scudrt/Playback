@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dxs1x0g8o1cfm"
+path="res://.godot/imported/SM_Icon_Number_8_01.obj-d853d0d7352fd61a63845f512dd32bd5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Icon_Number_8_01.obj-d853d0d7352fd61a63845f512dd32bd5.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Icon_Number_8_01.obj"
+dest_files=["res://.godot/imported/SM_Icon_Number_8_01.obj-d853d0d7352fd61a63845f512dd32bd5.mesh", "res://.godot/imported/SM_Icon_Number_8_01.obj-d853d0d7352fd61a63845f512dd32bd5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

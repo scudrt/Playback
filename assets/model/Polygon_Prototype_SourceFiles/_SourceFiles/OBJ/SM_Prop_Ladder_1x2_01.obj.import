@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cw26lpgdspwtg"
+path="res://.godot/imported/SM_Prop_Ladder_1x2_01.obj-e8be554a42d2a2edfeb6f7843802b130.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Prop_Ladder_1x2_01.obj-e8be554a42d2a2edfeb6f7843802b130.mesh"]
+
+source_file="res://assets/model/Polygon_Prototype_SourceFiles/_SourceFiles/OBJ/SM_Prop_Ladder_1x2_01.obj"
+dest_files=["res://.godot/imported/SM_Prop_Ladder_1x2_01.obj-e8be554a42d2a2edfeb6f7843802b130.mesh", "res://.godot/imported/SM_Prop_Ladder_1x2_01.obj-e8be554a42d2a2edfeb6f7843802b130.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
