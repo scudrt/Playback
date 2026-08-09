@@ -61,7 +61,7 @@ void fragment() {
 
 	// 2×2×2 手动三线性（等效硬件三线性），跳过无效探针并按有效权重归一化
 	float validity;
-	SH sh = sample_sh_2x2x2(uvw, validity);
+	SH sh = sample_sh_3x3x3(uvw, validity);
 
 	ALBEDO = calc_albedo(sh, n, view_dir, albedo, roughness);
     // ALBEDO = vec3(validity / 27.0);

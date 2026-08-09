@@ -64,7 +64,7 @@ vec3 get_bounce_radiance(vec3 pos, vec3 norm, vec3 ray_dir, vec3 albedo, float r
 
 	// 2×2×2 手动三线性（等效硬件三线性），跳过无效探针并按有效权重归一化
 	float v;
-	SH sh = sample_sh_2x2x2(uvw, v);
+	SH sh = sample_sh_3x3x3(uvw, v);
 	return calc_albedo(sh, norm, ray_dir, albedo, roughness);
 }
 
