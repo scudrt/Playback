@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cta81d7ikajx3"
+path="res://.godot/imported/probe_placement.glsl-4653a250f54c471875937fd619b9844d.res"
+
+[deps]
+
+source_file="res://gi/shaders/probe_placement.glsl"
+dest_files=["res://.godot/imported/probe_placement.glsl-4653a250f54c471875937fd619b9844d.res"]
+
+[params]
+

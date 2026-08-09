@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dscuu8ydanq3v"
+path="res://.godot/imported/sh_projection.glsl-7a8730c2ed040706573c48cd53a75de8.res"
+
+[deps]
+
+source_file="res://gi/shaders/sh_projection.glsl"
+dest_files=["res://.godot/imported/sh_projection.glsl-7a8730c2ed040706573c48cd53a75de8.res"]
+
+[params]
+
