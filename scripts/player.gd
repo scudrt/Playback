@@ -8,6 +8,11 @@ extends CharacterBody3D
 ##   * 俯仰(上下)：只驱动 PhantomCamera 环绕俯仰（头颅不俯仰，否则会让镜头侧滚）
 ## - 说明：PhantomCamera 第三人称会自动跟随 MeshInstance3D 的位置，但环绕角度不会
 ##   自动读取头颅旋转，必须通过 set_third_person_rotation 驱动 spring arm。
+## - 交互系统：
+##   * 准星（屏幕中心）向前 raycast，检测范围内物体并显示交互文本
+##   * E：拾取可装备物品（只能持有一件，拾取新物品自动放下旧的）/ 与可交互物品互动
+##     * 准星没有对准任何可交互物体时，默认放下当前手持物品（从手里自由落体）
+##   * R：回溯镜子状态（破碎则还原，未破碎不执行任何逻辑）
 
 ## WASD 移动速度（米/秒）
 @export var move_speed: float = 5.0
@@ -31,13 +36,29 @@ extends CharacterBody3D
 @export var mirror : Mirror3D
 # @export var stm_instance1 : STMInstance3D
 
+## 游戏内 UI（IngameUI 场景实例），用于显示交互文本与“按R回溯”提示
+@export var ui: CanvasLayer
+
+## 交互检测范围（米）：从准星（屏幕中心）向前发射 raycast
+@export var interact_range: float = 3.0
+
 @onready var _mesh_instance: MeshInstance3D = $MeshInstance3D
+# 持握物品的挂载点（编辑器里摆在玩家身上），拾取到的物品会挂到它下面
+@onready var _hand_item_anchor: Node3D = $MeshInstance3D/HandItemAnchor
 
 var _phantom_camera: PhantomCamera3D
 # 当前偏航角（绕 Y，弧度），由鼠标 X 控制
 var _yaw: float = 0.0
 # 当前俯仰角（绕 X，弧度），由鼠标 Y 控制
 var _pitch: float = 0.0
+
+# --- 物品系统 ---
+# 当前装备的物品（只允许同时持有一件；拾取新物品会自动放下旧的）
+var _held_item: Node3D = null
+# 拾取前的父节点（放下/替换时 reparent 回去）
+var _held_original_parent: Node = null
+# 物品上的可视锚点（如 Sketchfab_model），用于把模型摆到持握位置
+var _held_anchor: Node3D = null
 
 
 func _ready() -> void:
@@ -73,20 +94,134 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
-# Break the mesh when you press the SPACE key, restore it with R
+# E 键交互（拾取/互动），R 键回溯镜子状态
 func _input(event: InputEvent) -> void:
-	# Check if the event is a key press
 	var key_event = event as InputEventKey
 	# Ignore invalid / repeat events so each press only triggers once
-	if !mirror or !key_event or !key_event.is_pressed() or key_event.is_echo():
+	if !key_event or !key_event.is_pressed() or key_event.is_echo():
 		return
 
-	# Break the mirror when SPACE is pressed
-	if key_event.keycode == KEY_SPACE:
-		mirror.safe_break_window()
-	# Restore the mirror when R is pressed
+	# E：与准星所指物体交互（拾取可装备物品 / 互动可交互物品）
+	if key_event.keycode == KEY_E:
+		_interact()
+	# R：回溯镜子状态（已破碎则还原；未破碎则 restore_window 内部直接返回，不执行任何逻辑）
 	elif key_event.keycode == KEY_R:
-		mirror.restore_window()
+		if mirror:
+			mirror.restore_window()
+
+func _process(_delta: float) -> void:
+	# 持握物品跟随视角偏航
+	_update_held_pose()
+	# 每帧更新准星交互提示
+	if ui:
+		var target := _get_target()
+		if target:
+			ui.show_interaction(_build_interaction_text(target))
+		else:
+			ui.hide_interaction()
+
+# --- 交互系统 ---
+
+## 从准星（屏幕中心）向前发射 raycast，返回命中的可交互/可拾取节点
+func _get_target() -> Node:
+	var cam := get_viewport().get_camera_3d()
+	if not is_instance_valid(cam):
+		return null
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var from := cam.project_ray_origin(center)
+	var to := from + cam.project_ray_normal(center) * interact_range
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.collide_with_bodies = true
+	query.collide_with_areas = true
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return null
+	# 向上查找：碰撞体可能是镜子 StaticBody 的 Child，或物品 Area3D 的 Child
+	var n: Node = hit.get("collider")
+	while is_instance_valid(n):
+		if n.is_in_group("equippable") or n.is_in_group("interactable"):
+			# 手里拿着的物品不参与检测
+			if n == _held_item:
+				return null
+			return n
+		n = n.get_parent()
+	return null
+
+func _build_interaction_text(target: Node) -> String:
+	if target.is_in_group("equippable"):
+		var drop_hint := "（自动放下当前物品）" if _held_item else ""
+		return "按 E 拾取 %s%s" % [target.name, drop_hint]
+	if target.is_in_group("interactable"):
+		if _is_holding_hammer():
+			return "按 E 砸碎镜子"
+		return "按 E 拍打镜子"
+	return ""
+
+func _interact() -> void:
+	var target := _get_target()
+	if target == null:
+		# 没有对准其他可交互/可拾取的物体：默认放下当前手持物品
+		if _held_item:
+			_drop_item()
+		return
+	if target.is_in_group("equippable"):
+		_pickup(target as Node3D)
+	elif target.is_in_group("interactable"):
+		var mirror_obj := target as Mirror3D
+		if mirror_obj:
+			# 手持锤子 → 砸碎；空手（或持其他物品）→ 拍打晃动，不破碎
+			if _is_holding_hammer():
+				mirror_obj.safe_break_window()
+			else:
+				mirror_obj.wobble()
+
+func _is_holding_hammer() -> bool:
+	return _held_item != null and _held_item.name == "Hammer"
+
+func _pickup(item: Node3D) -> void:
+	if item == null or item == _held_item:
+		return
+	# 只允许持有一件物品：先放下当前物品（从当前位置自由落体掉落）
+	if _held_item:
+		_drop_item()
+	_held_item = item
+	_held_original_parent = item.get_parent()
+	_held_anchor = item.get_node_or_null("Sketchfab_model") as Node3D
+	# 拾取后物品不再有物理特性（冻结刚体），只剩显示作用；挂到 HandItemAnchor 下跟随玩家
+	if item is RigidBody3D:
+		var rb := item as RigidBody3D
+		rb.freeze = true
+		rb.linear_velocity = Vector3.ZERO
+		rb.angular_velocity = Vector3.ZERO
+	item.reparent(_hand_item_anchor, false)
+	_update_held_pose()
+
+func _drop_item() -> void:
+	if _held_item == null:
+		return
+	var item := _held_item
+	var parent := _held_original_parent
+	_held_item = null
+	_held_original_parent = null
+	_held_anchor = null
+	# 保持当前（手持）的全局变换，reparent 回场景后从手里位置自由落体
+	if is_instance_valid(parent):
+		item.reparent(parent, true)
+	# 解冻恢复物理模拟：从当前位置受重力自然掉落，而不是放回原位置
+	if item is RigidBody3D:
+		(item as RigidBody3D).freeze = false
+
+## 把持握物品对齐到 HandItemAnchor（物品挂在它下面，跟随玩家）。
+## 物品原点可能不在模型几何中心（如 Hammer 的 Sketchfab_model 带偏移），
+## 用锚点位置补偿，让模型主体落在 HandItemAnchor 处。
+func _update_held_pose() -> void:
+	if _held_item == null:
+		return
+	var local := Transform3D(Basis.IDENTITY, Vector3.ZERO)
+	if _held_anchor:
+		local.origin = -_held_anchor.position
+	_held_item.transform = local
 
 func _physics_process(delta: float) -> void:
 	# 重力：离开地面时下落，把角色压在地板上

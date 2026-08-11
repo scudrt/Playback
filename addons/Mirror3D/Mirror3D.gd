@@ -96,6 +96,10 @@ var _mirror_body: StaticBody3D
 var _mirror_collision: CollisionShape3D
 var _mirror_shape: BoxShape3D
 
+# --- WOBBLE ---
+# Decaying rotation shake used for the "empty-hand slap" interaction.
+var _wobble_tween: Tween
+
 func _ready():
 	breakable_quad.visible = false
 	# Listen for the breakable glass finishing a restore so we can swap visibility back.
@@ -126,6 +130,26 @@ func _on_breakable_restore_complete() -> void:
 	# Re-enable the mirror's own collision now that it is whole again.
 	if _mirror_collision:
 		_mirror_collision.disabled = false
+
+## Empty-hand interaction: makes the intact mirror wobble like slapped
+## reinforced glass, without breaking it. Does nothing if already broken.
+func wobble() -> void:
+	if not mirror_quad.visible:
+		return
+	if is_instance_valid(_wobble_tween):
+		_wobble_tween.kill()
+	var base := rotation
+	_wobble_tween = create_tween()
+	_wobble_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	# Decaying oscillation: swing around Y + slight twist around Z.
+	var swings: Array[Vector3] = [
+		Vector3(0.0, 0.06, 0.02),
+		Vector3(0.0, -0.04, -0.015),
+		Vector3(0.0, 0.02, 0.008),
+	]
+	for swing in swings:
+		_wobble_tween.tween_property(self, "rotation", base + swing, 0.07)
+	_wobble_tween.tween_property(self, "rotation", base, 0.1)
 
 ## Builds the mirror's own StaticBody3D collision, sized to match `size`.
 func _create_mirror_body() -> void:

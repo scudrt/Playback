@@ -35,7 +35,7 @@ movie_writer/movie_file="D:/work/Playback/records/test.avi"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/BreakableGlassCustom/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/smash_the_mesh/plugin.cfg", "res://addons/voronoishatter/plugin.cfg")
+enabled=PackedStringArray("res://addons/BreakableGlassCustom/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/smash_the_mesh/plugin.cfg")
 
 [layer_names]
 
