@@ -42,6 +42,7 @@ enabled=PackedStringArray("res://addons/BreakableGlassCustom/plugin.cfg", "res:/
 3d_render/layer_1="Env"
 3d_render/layer_2="Player"
 3d_render/layer_3="HideInMirror"
+3d_render/layer_4="HideInCamera"
 
 [physics]
 
